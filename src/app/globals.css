@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #f4f8f7;
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #edf4f2;
+  --border-subtle: #dce7e4;
+  --text-primary: #0f2424;
+  --text-secondary: #435c5c;
+  --brand-teal: #0d6e6e;
+  --brand-teal-hover: #095252;
+  --brand-teal-soft: #e4f4f2;
+  --font-size-base: 16px;
+}
+
+.dark {
+  --bg-canvas: #0b1416;
+  --bg-surface: #122023;
+  --bg-surface-soft: #182b2f;
+  --border-subtle: #243b40;
+  --text-primary: #f0f6f5;
+  --text-secondary: #a6beba;
+  --brand-teal: #2dd4bf;
+  --brand-teal-hover: #5eead4;
+  --brand-teal-soft: #133638;
+}
+
+html[data-text-scale="normal"] {
+  font-size: 16px;
+}
+
+html[data-text-scale="large"] {
+  font-size: 17.5px;
+}
+
+html[data-text-scale="xlarge"] {
+  font-size: 19.5px;
+}
+
+html[data-contrast="high"] {
+  --border-subtle: #0f2424;
+  --text-secondary: #0f2424;
+}
+
+html.dark[data-contrast="high"] {
+  --border-subtle: #e2f5f2;
+  --text-secondary: #f0f6f5;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family:
+    var(--font-jakarta),
+    "Noto Sans Devanagari",
+    "Noto Sans Kannada",
+    "Noto Sans Telugu",
+    "Noto Sans Tamil",
+    "Noto Sans Malayalam",
+    "Noto Sans Gujarati",
+    "Noto Sans Bengali",
+    "Noto Sans Gurmukhi",
+    "Noto Sans Oriya",
+    "Noto Sans Arabic",
+    "Noto Nastaliq Urdu",
+    "Noto Sans Ol Chiki",
+    "Noto Sans Meetei Mayek",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Generous accessible focus ring for keyboard & switch-access senior users */
+:focus-visible {
+  outline: 3px solid #0d6e6e;
+  outline-offset: 2px;
+}
+
+.dark :focus-visible {
+  outline-color: #2dd4bf;
+}
+
+/* Soft calm shadow */
+.card-elevated {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 2px 10px -2px rgba(13, 68, 68, 0.05), 0 1px 3px rgba(13, 68, 68, 0.03);
+}
+
+.dark .card-elevated {
+  box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.35);
+}
+
+/* Subtle touch animation */
+.tap-target {
+  transition: transform 0.14s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.tap-target:active {
+  transform: scale(0.985);
+}
+
+/* Hide scrollbars cleanly for horizontal pills */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Urdu / Kashmiri / Sindhi slightly taller line height */
+[dir="rtl"] body,
+[dir="rtl"] {
+  line-height: 1.75;
+}
